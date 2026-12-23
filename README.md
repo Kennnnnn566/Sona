@@ -52,8 +52,6 @@ Built with Flutter, Sona brings music discovery, playlist organisation, playback
 
 ## Screenshots
 
-Add screenshots captured from the actual app to `assets/screenshots/`. When the images are uploaded, use the filenames below or update the paths to match your files.
-
 <div align="center">
   <table>
     <tr>
