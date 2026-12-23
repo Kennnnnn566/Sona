@@ -9,7 +9,7 @@
   <p>A personal music player focused on discovery, library management, and a listening experience you can make your own.</p>
 
   <p>
-    <a href="https://github.com/USERNAME/REPOSITORY/releases/latest">
+    <a href="https://github.com/Kennnnnn566/Sona/releases/latest">
       <img src="https://img.shields.io/badge/Download-Android_APK-0891B2?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
     </a>
     <img src="https://img.shields.io/badge/Version-v2.8.1-06B6D4?style=for-the-badge" alt="Version 2.8.1" />
@@ -73,7 +73,7 @@ Built with Flutter, Sona brings music discovery, playlist organisation, playback
 
 ## Download
 
-Get the latest available Android build from the **[Releases page](https://github.com/USERNAME/REPOSITORY/releases/latest)**.
+Get the latest available Android build from the **[Releases page](https://github.com/Kennnnnn566/Sona/releases/latest)**.
 
 - **Latest documented version:** `v2.8.1`
 - **Package format:** Android APK
