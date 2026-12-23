@@ -4,8 +4,6 @@
 
   <br />
 
-  <img src="assets/sona-logo.png" alt="Sona logo" width="104" />
-
   <h1>SONA</h1>
   <p><strong>Your music. Your space.</strong></p>
   <p>A personal music player focused on discovery, library management, and a listening experience you can make your own.</p>
