@@ -5,15 +5,15 @@
   <br />
 
   <h1>SONA</h1>
-  <p><strong>Your music. Your space.</strong></p>
-  <p>A personal music player focused on discovery, library management, and a listening experience you can make your own.</p>
+  <p><strong>Your Music, Your Way.</strong></p>
+  <p>A personal Android music player built for fast playback, flexible discovery, local privacy, and deep customization.</p>
 
   <p>
     <a href="https://github.com/Kennnnnn566/Sona/releases/latest">
-      <img src="https://img.shields.io/badge/Download-Android_APK-0891B2?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
+      <img src="https://img.shields.io/badge/Download-Android_APK-9333EA?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
     </a>
-    <img src="https://img.shields.io/badge/Version-v2.8.1-06B6D4?style=for-the-badge" alt="Version 2.8.1" />
-    <img src="https://img.shields.io/badge/Platform-Android-164E63?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+    <img src="https://img.shields.io/badge/Version-v2.9.2-A855F7?style=for-the-badge" alt="Version 2.9.2" />
+    <img src="https://img.shields.io/badge/Platform-Android-3B0764?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
   </p>
 
   <p>
@@ -31,22 +31,18 @@
 
 ## About
 
-**Sona** is an Android music player built around a simple idea: your music experience should feel personal, organised, and easy to use.
+**Sona** is an Android music player built around a simple goal: your music experience should be **fast, lightweight, private, and customizable**.
 
-The project takes inspiration from the open-source music player **[Nuclear](https://github.com/nukeop/nuclear)**, while developing its own mobile-focused interface and experience. Sona is an independent project, with its own implementation and identity.
+The project takes inspiration from the open-source music player **[Nuclear](https://github.com/nukeop/nuclear)** while developing its own mobile-first interface, audio engine, and visual identity. Sona is an independent project with its own implementation.
 
-Built with Flutter, Sona brings music discovery, playlist organisation, playback tools, and personalisation together in one app.
+Built with Flutter and Media3 ExoPlayer, Sona brings multi-source streaming, word-synced lyrics, SMART playlists, plugins, and custom themes into one focused app.
 
 ## Features
 
-- **Music discovery** — Find and explore music from supported sources.
-- **Personal library** — Keep your music and playlists organised.
-- **Playlist management** — Create, edit, import, and share playlists.
-- **Offline listening** — Save supported playlist content for listening offline.
-- **Playback queue** — Manage the order of tracks in your listening session.
-- **Lyrics** — View lyrics when matching results are available.
-- **Custom themes** — Personalise the app's appearance.
-- **Audio controls** — Adjust the listening experience with available sound settings.
+- **Fast Playback** — Multi-source streaming with startup pre-warming, low-latency buffering, dual-deck crossfade/gapless, 10-band equalizer, and Verified Streams.
+- **Discovery & Insights** — Song, album, and artist search with rich artist profiles, About the Artist in Now Playing, Listening Statistics, and Year in Review.
+- **Private & Secure** — On-device library, offline playlist downloads, Android Keystore AES-256-GCM session encryption, automatic WebView cleanup, and secret-free Backup & Restore.
+- **Customizable** — Static, animated, photo, and GIF themes, SMART playlists, modular Sona Plugins, and 5 supported languages (`EN`, `ID`, `JA`, `KO`, `ES`).
 
 *Feature availability may vary depending on the selected source, network connection, and source-side changes.*
 
@@ -75,36 +71,70 @@ Built with Flutter, Sona brings music discovery, playlist organisation, playback
 
 Get the latest available Android build from the **[Releases page](https://github.com/Kennnnnn566/Sona/releases/latest)**.
 
-- **Latest documented version:** `v2.8.1`
+- **Latest documented version:** `v2.9.2`
 - **Package format:** Android APK
 
 ## Installation
 
-1. Open the Releases page.
-2. Download the APK attached to the release.
+1. Open the **[Releases page](https://github.com/Kennnnnn566/Sona/releases/latest)**.
+2. Download the APK attached to the latest release.
 3. Open the downloaded APK on your Android device.
 4. If prompted, allow installation from the app used to open the file.
-5. Complete the installation and launch Sona.
+5. Complete the installation and launch **Sona**.
 
 > Install APK files only from sources you trust. Android may display a security warning for apps installed outside an app store.
 
-## Technical overview
+## Technical Overview
 
 | Item | Details |
-| --- | --- |
-| Framework | Flutter |
-| Bundled fonts | Inter, JetBrains Mono |
-| Platform | Android |
-| Package format | APK |
-| Included architectures | `arm64-v8a`, `armeabi-v7a`, `x86_64` |
+| :--- | :--- |
+| **Framework** | Flutter |
+| **Audio Engine** | Android Media3 ExoPlayer (Dual-Deck + 10-Band DSP) |
+| **Bundled Fonts** | Inter, JetBrains Mono |
+| **Platform** | Android (API 24+) |
+| **Package Format** | APK |
+| **Included Architectures** | `arm64-v8a`, `armeabi-v7a`, `x86_64` |
 
 ## Changelog
 
+### v2.9.2
+
+#### Fixes
+- Fixed playback stopping when pressing the Android Back button to return home.
+- Fixed media player UI freezing or becoming unresponsive after app updates.
+- Fixed Error Code 7 (`errno = 7` DNS timeout and dead DSP sessions) during long listening sessions.
+- Fixed lyrics stuttering on animated and custom GIF themes.
+- Fixed LRCLIB falling back to plain text instead of synced lyrics.
+- Fixed Mood Shortcuts plugin not following the selected app language.
+- Fixed Max Audio Quality plugin not upgrading stream bitrate.
+- Fixed App Tour tab alignment and out-of-bounds navigation.
+
+#### Added
+- New Sona app icon with Android adaptive icon support.
+- Direct Google sign-in that automatically connects your YouTube audio session.
+- Welcome notice after login (`Made by Kennnnnn566`).
+- Listening activity, listening statistics, and SMART playlists.
+- Album search and advanced search filters.
+- Profile side menu with avatar/name editing and direct access to Stats, Year in Review, Plugins, and Settings.
+- Expanded Sona Plugins catalog (Max Audio Quality, OmniSource, Bandcamp, KHInsider, lrc.red word sync, Mini Lyrics Ticker, ListenBrainz Charts, Deezer Charts, TXT Queue Importer, and custom JSON plugins).
+- Dedicated **Verified Streams** menu separated from Audio Source settings.
+- **About the Artist** card inside Now Playing (artist photo, verified badge, monthly listeners, and bio).
+- Android Auto Backup plus manual JSON **Backup & Restore** to preserve settings across updates and reinstalls.
+- Security hardening: Android Keystore AES-256-GCM credential vault excluded from backups, automatic WebView cleanup after login, HTTPS-only guards, and redacted logs.
+
+#### Rework
+- Scrollable **Now Playing** screen with **About the Artist** followed directly by inline word-synced **Lyrics** (removed Lyrics toggle button, provider tag, and delay controls).
+- Faster playback startup via startup pre-warming, deduplicated chunk pipelining, skipped repeat probes, and low-latency ExoPlayer buffering.
+- Redesigned **Year in Review** as a 6-slide story deck with rankings, monthly/24h charts, streak stats, and a shareable summary.
+- Redesigned **Artist Profile** with popular tracks, monthly listeners, verified status, albums, and artist bio.
+- Rewritten **App Tour** guide with 6 accurate steps matching the current layout.
+- Replaced hardcoded `Sona` Home greeting with the user's display name and removed the top-right `YT-AUDIO` badge.
+- Renamed Library `Smart` tab to `SMART` and standardized plugin labels to `Sona`.
+
 ### v2.8.1
 
-Current uploaded build.
-
-Detailed changes will be added here when the release notes are available.
+- Added YouTube Music curated playlist import (`RDCLAK5uy` / `WEB_REMIX`).
+- Completed localization across download, import, and playback strings.
 
 ## Inspiration
 
@@ -117,5 +147,5 @@ Sona is an independent project. Music availability and playback may depend on ex
 ---
 
 <div align="center">
-  <sub>Made for the love of music. · <strong>SONA v2.8.1</strong></sub>
+  <sub>Made by Kennnnnn566. · <strong>SONA v2.9.2</strong></sub>
 </div>
