@@ -7,7 +7,7 @@
 
   <p>
     <a href="https://github.com/Kennnnnn566/Sona/releases/latest">
-      <img src="https://img.shields.io/badge/Release-v2.9.2-9333EA?style=for-the-badge&logo=android&logoColor=white" alt="Latest Release v2.9.2" />
+      <img src="https://img.shields.io/badge/Release-v3.0.0-9333EA?style=for-the-badge&logo=android&logoColor=white" alt="Latest Release v3.0.0" />
     </a>
     <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3B0764?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0+" />
     <img src="https://img.shields.io/badge/License-Proprietary%20(Closed%20Source)-1E1B4B?style=for-the-badge" alt="Proprietary Closed Source" />
@@ -32,16 +32,21 @@
 
 ## Overview
 
-**Sona** is an independent, closed-source Android music player inspired by **[Nuclear](https://github.com/nukeop/nuclear)**, engineered from the ground up with its own mobile-first architecture, visual identity, and dual-deck Media3 ExoPlayer audio pipeline. It brings multi-source streaming, real-time word-synced lyrics, modular plugins, and hardware-backed credential storage into a single native package.
+**Sona** is an independent, closed-source Android music player inspired by **[Nuclear](https://github.com/nukeop/nuclear)**. It has its own interface and its own audio pipeline: two Media3 ExoPlayer decks that hand over to each other for crossfade and gapless playback. It plays music from several sources, shows lyrics word by word, works offline, and lets you listen in step with friends.
 
 ## Features
 
-- **Audio Engine & Playback:** Multi-source audio streaming with startup pre-warming, low-latency buffering, dual-deck crossfade and gapless transitions, a 10-band DSP equalizer, and a dedicated Verified Streams directory.
-- **Metadata & Analytics:** Search across tracks, albums, and artists with granular filtering, integrated artist profiles (verified status, monthly listeners, biography), local listening statistics, and a 6-slide Year in Review summary.
-- **Extensibility & Interface:** Modular Sona Plugins architecture (including support for custom JSON plugins), rule-based SMART playlists, static/animated/image/GIF theming, and interface localization in 5 languages (`EN`, `ID`, `JA`, `KO`, `ES`).
-- **Privacy & Security:** On-device library storage, offline playlist caching, Android Keystore (`AES-256-GCM`) session encryption excluded from cloud backups, automatic post-login WebView cleanup, HTTPS-only enforcement, and secret-free JSON Backup & Restore.
+- **Playback:** Several audio sources with song matching, crossfade, gapless playback, a 10-band equalizer, crossfeed, karaoke with on-device vocal removal, ambient sounds, and Google Cast.
+- **Lyrics:** Word-by-word lyrics inside the player, Latin-letter readings for Japanese and Korean, and translations.
+- **Library:** Folders, Smart playlists, multi-select with undo, search by lyrics or voice, and import from Spotify, Deezer, Apple Music, YouTube Music, CSV, or M3U in the background.
+- **With friends:** Listen Together rooms with reactions and votes, shared playlists that several people can edit, Blend, and Discord Rich Presence.
+- **Every day:** Music alarms, sleep timer, home screen widgets, a Quick Settings button, Android Auto, concert dates, and new release notifications.
+- **Statistics:** Listening statistics on the phone and a Year in Review you can share.
+- **Look:** Static, animated, anime, photo, and GIF themes, six app icon colors, and five languages (`EN`, `ID`, `JA`, `KO`, `ES`).
+- **Plugins:** 33 built-in Sona Plugins, plus your own as JSON files.
+- **Privacy and security:** Library, history, and statistics stay on the phone. Sessions are encrypted with the Android Keystore (`AES-256-GCM`) and left out of backups. Online services are reached over HTTPS only. Private session, playlist lock, and Backup & Restore without secrets are built in.
 
-*Availability of streaming sources, audio bitrates, and third-party metadata depends on network conditions and upstream provider policies.*
+*Sources, audio quality, lyrics, and third-party data depend on your connection and on the providers. Listen Together, shared playlists, and Blend send songs and your display name to the Sona share server. Discord Rich Presence shows the current song on your Discord profile.*
 
 ## Screenshots
 
@@ -68,7 +73,7 @@
 
 Official builds are distributed exclusively via the **[GitHub Releases](https://github.com/Kennnnnn566/Sona/releases/latest)** page.
 
-1. Navigate to the **[latest release](https://github.com/Kennnnnn566/Sona/releases/latest)** (`v2.9.2`) and download the attached `.apk` package.
+1. Navigate to the **[latest release](https://github.com/Kennnnnn566/Sona/releases/latest)** (`v3.0.0`) and download the attached `.apk` package.
 2. Open the downloaded APK file on your Android device.
 3. Grant permission to install packages from your browser or file manager if prompted by Android.
 4. Complete the installation and launch **Sona**.
@@ -90,36 +95,62 @@ Official builds are distributed exclusively via the **[GitHub Releases](https://
 
 ## Changelog
 
+Full list: [CHANGELOG.md](CHANGELOG.md)
+
+### v3.0.0
+
+**Added:**  
+• Added: Listen Together rooms, Blend, and shared playlists that several people can edit  
+• Added: Discord Rich Presence and Google Cast  
+• Added: Karaoke, music alarms, crossfeed, and ambient sounds  
+• Added: Lyric readings and translations  
+• Added: Playlist folders, multi-select with undo, and playlist lock  
+• Added: Search by lyrics or voice  
+• Added: Offline mode, Data Saver, and private session  
+• Added: Move to another phone with a QR code  
+• Added: Home screen widgets, Quick Settings button, and Android Auto  
+• Added: Six app icon colors and 20 new plugins
+
+**Rework:**  
+• Changed: New Home, Search, Library, playlist, and artist pages  
+• Changed: Calmer themes and six anime scenes  
+• Changed: New App Guide that points at the real controls  
+• Changed: Playlist imports run in the background  
+• Changed: Removed the ListenBrainz Charts plugin
+
+**Fixed:**  
+• Fixed: Seeking restarted some songs  
+• Fixed: Wrong song versions and missing covers  
+• Fixed: Lyrics out of time with the audio  
+• Fixed: Playback did not recover after a connection drop  
+• Fixed: Unreadable text on light themes
+
 ### v2.9.2
 
-#### Added
-- Adaptive Android application icon.
-- Direct Google authentication with automatic YouTube audio session binding.
-- Post-authentication welcome notice (`Made by Kennnnnn566`).
-- Listening activity logs, aggregate listening statistics, and SMART playlists.
-- Album search and advanced search filtering.
-- Profile navigation drawer with display name/avatar editing and quick access to Stats, Year in Review, Plugins, and Settings.
-- Expanded Sona Plugins catalog: Max Audio Quality, OmniSource, Bandcamp, KHInsider, `lrc.red` word sync, Mini Lyrics Ticker, ListenBrainz Charts, Deezer Charts, TXT Queue Importer, and custom JSON plugin support.
-- Dedicated **Verified Streams** menu decoupled from Audio Source configuration.
-- **About the Artist** panel inside Now Playing (artist image, verification badge, monthly listener count, and biography).
-- Android Auto Backup support alongside manual JSON **Backup & Restore** for preserving preferences across reinstalls.
-- Security hardening: Android Keystore `AES-256-GCM` credential vault excluded from backups, automatic post-login WebView cleanup, HTTPS-only guards, and log redaction.
+**Added:**  
+• Added: Google sign-in, SMART playlists, and listening statistics  
+• Added: Album search, more plugins, and About the Artist  
+• Added: Backup & Restore
 
-#### Changed
-- Rebuilt **Now Playing** into a continuous scrollable view displaying **About the Artist** followed directly by inline word-synced **Lyrics** (removed manual lyrics toggle, provider tag, and sync delay controls).
-- Reduced playback startup latency via startup pre-warming, deduplicated chunk pipelining, skipped repeat probes, and tuned ExoPlayer buffer thresholds.
-- Redesigned **Year in Review** as a 6-slide presentation featuring rankings, monthly and 24-hour listening charts, streak metrics, and an exportable summary.
-- Redesigned **Artist Profile** views with top tracks, monthly listeners, verification badges, discography, and biographies.
-- Updated the 6-step **App Tour** to reflect the current navigation layout.
-- Replaced the static `Sona` Home header with the authenticated user's display name and removed the top-right `YT-AUDIO` indicator.
-- Standardized Library `SMART` tab casing and unified plugin branding under `Sona`.
+**Rework:**  
+• Changed: Scrollable Now Playing with inline lyrics  
+• Changed: Faster playback start  
+• Changed: New Year in Review and artist pages
 
-#### Fixed
-- Playback terminating unexpectedly when navigating home via the Android Back button.
-- Media player interface freezing or becoming unresponsive following in-place application updates.
-- Error Code 7 (`errno = 7` DNS timeout and invalidated DSP sessions) occurring during extended playback sessions.
-- Lyrics frame drops when running animated or custom GIF themes.
-- LRCLIB client falling back to unsynced plain text instead of time-synced lyrics.
-- Mood Shortcuts plugin failing to respect the active application locale.
-- Max Audio Quality plugin not upgrading stream bitrate as configured.
-- App Tour tab
+**Fixed:**  
+• Fixed: Playback stopped on the Back button  
+• Fixed: Player froze after updates  
+• Fixed: Error Code 7 in long sessions  
+• Fixed: Lyrics stutter on animated themes
+
+## License
+
+Sona is proprietary freeware. You may install and use the official builds. The source code is not public, and no license to copy, change, or redistribute it is granted.
+
+Sona is not affiliated with the services it connects to. Please respect copyright and the terms of the sources you use.
+
+---
+
+<div align="center">
+  <sub>Made by Kennnnnn566 · <strong>SONA v3.0.0</strong></sub>
+</div>
